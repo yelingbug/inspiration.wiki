@@ -15,6 +15,7 @@ _转载两篇文章._
 ---
 
 * **[Ulimit之nproc问题](note-os-core-ulimit-1)**
+* **[mount中--bind选项](note-os-mount-fstype-bind)**
 
 ---
 
