@@ -14,7 +14,7 @@ Intel通过在它的处理器上把管脚数从32增加到36已经满足了这�
 
 ![i2](/uploads/4c2acbf400021fb3bbcff1802983fc84/i2.gif)
 
-(注意上面的Linear address，即线性地址，在[这里](note-os-core-i3)会有一个比较详细的解释)
+(注意上面的Linear address，即线性地址，在[这里](https://github.com/yelingbug/inspiration/wiki/note-os-core-i3)会有一个比较详细的解释)
 
 * 线性地址31~30，用来指向一个PDPT的entry
 * 线性地址29~21，用来指向一个pmd的entry
