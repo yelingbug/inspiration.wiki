@@ -1,0 +1,1 @@
+[几个配置地址的区别:listen-<client,peer>-urls/advertise-client-urls/initial-advertise-peer-urls?](https://coreos.com/etcd/docs/latest/faq.html)
