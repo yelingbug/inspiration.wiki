@@ -69,7 +69,7 @@ static final class Entry<T> {
 
 上面的解释是不是还有点不明白？上图：
 
-![netty-recycler-1](/uploads/7825f55e4c897e1f88b1d22a25a89cb6/netty-recycler-1.png)
+![attachment/netty-recycler-1.png](netty-recycler-1.png)
 
 `Stack`类中持有一个`WeakOrderQueue`类型的变量`head`，这个`head`和`WeakOrderQueue#next`这两个变量共同维护一个链表，并且链表中的每个节点对应的都是不同于`Stack`类所在的线程，也就是说，当`Stack`类所在的线程要回收一个对象时，直接将回收对象放入`Stack`类的`DefaultHandle[] elements`数组中，<em>但如果非`Stack`类所在的线程要利用`Stack`类所在的线程回收一个对象时</em>，会放入`WeakOrderQueue`中，并附加在`head`变量所持有的链表当中，上图的`Stack`下面的三个`WeakOrderQueue`节点所对应的线程都不同于`Stack`对象创建所在的线程，并且三个节点都是通过`Stack#head`和`WeakOrderQueue#next`两个变量维护在一个链表中．
 
