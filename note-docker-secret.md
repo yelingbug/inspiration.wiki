@@ -29,7 +29,7 @@ docker service create \
         mysql:latest
 ```
 
-![image](/uploads/382fba7f04acddda81e8e39f66b5a047/image.png)
+![image_2](/uploads/382fba7f04acddda81e8e39f66b5a047/image_2.png)
 
 ① source 指定容器使用 secret 后，secret 会被解密并存放到容器的文件系统中，默认位置为 /run/secrets/<secret_name>。--secret source=my_secret_data,target=mysql_root_password 的作用就是指定使用 secret my_secret_data，然后把器解密后的内容保存到容器 /run/secrets/mysql_root_password 文件中，文件名称 mysql_root_password 由 target 指定。
 
