@@ -13,3 +13,7 @@
 > > * boot - the route was installed during the bootup sequence.If a routing daemon starts, it will purge all of them.
 > > * static - the route was installed by the administrator to override dynamic routing. Routing daemon will                  respect them and, probably, even advertise them to its peers.
 > > * ra - the route was installed by Router Discovery protocol.
+> 2. src:看看这个解释:
+> > - When adding a route to a multihomed host, you might want to have control over the source IP address your host is sending from when starting communications using this route. This is what src is for.A short example: you have a host with two interfaces and the IP addresses 192.168.1.123/24 and 10.45.22.12/24. You are adding a route to 78.22.45.0/24 via 10.45.22.1 and want to make sure you are not sending to 78.22.45.0/24 using the 192.168.1.123 address (maybe because the network 78.22.45.0/24 has no route back to 192.168.1.0/24 or because you do not want your traffic to take this route for one reason or the other):`ip route add 78.22.45.0/24 via 10.45.22.1 src 10.45.22.12` Note that the src you are giving would only affect the traffic originating at your very host. If a foreign packet is being routed, it obviously would already have a source IP address so it would be passed on unaltered (unless you are using NAT of course, but this is an entirely different matter). Also, this setting might be overridden by a process specifically choosing to bind to a specific address instead of using the defaults when initiating connections (rather rare).
+
+
