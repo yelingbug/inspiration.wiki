@@ -77,4 +77,56 @@ _**以新的集群构建为例,新的集群包含两个server(ip是172.20.20.10�
 }
 ```
 4. 重新按照上面的顺序分别启动两台server,先`10`再`12`,启动成功后集群的leader不会发生变化,仍然是`10`为leader,但从输出日志上发现会不断的打印`Node info update blocked by ACLs`和`Coordinate update blocked by ACLs`,说明ACL打开之后,信息同步因为缺省`deny`策略导致的关闭,节点之间无法同步信息.
+5. 基于`master token`创建一个policy以及policy关联的token,先创建policy,在`10`服务器上,执行`consul acl policy create  -name "mypolicy" -description "my policy" -rules @agent-policy.hcl -http-addr=172.20.20.10:8500 -token="2664c70b-37d3-40db-9156-7ab896708c81"
+`创建名为`mypolicy`的policy,注意`token`是两台server上配置的`master token`(tokens.master也就是这个作用,用于构建集群初始化ACL使用),成功后命令行会有输出policy的id/name等之类的信息.
+6. policy创建成功之后再创建policy关联的token,要生成agent token,在`10`服务器上执行`consul acl token create -description "Agent Token" -policy-name "mypolicy" -http-addr=172.20.20.10:8500 -token="2664c70b-37d3-40db-9156-7ab896708c81"`,注意上面带上`mypolicy`的名字,成功之后会输出一个token的`SecretID`,我这里是`SecretID:     482f26dd-8274-f56c-4b39-629a9b76bc86`,这个ID就是agent的token,用于集群节点之间通讯用的授权.
+7. 我们可以打开ui控制台访问`http://172.20.20.10:8500/ui/yeling/acls/tokens`,证实token及其关联的policy成功生成.
+8. 接下来停掉两台server,将agent token更新到所有服务的配置中去,如下:
+```json
+{
+  "datacenter": "yeling",
+  "server": true,
+  "bootstrap_expect": 2,
+  "data_dir": "/tmp/consul",
+  "node_name": "agent-one",
+  "bind_addr": "172.20.20.10",
+  "client_addr": "0.0.0.0",
+  "enable_script_checks": true,
+  "ui": true,
+  "primary_datacenter": "yeling",
+  "acl": {
+    "enabled": true,
+    "default_policy": "deny",
+    "down_policy": "extend-cache",
+    "tokens": {
+      "master": "2664c70b-37d3-40db-9156-7ab896708c81",
+      "agent": "482f26dd-8274-f56c-4b39-629a9b76bc86",
+    }
+  }
+}
+```
+```json
+{
+  "datacenter": "yeling",
+  "server": true,
+  "bootstrap_expect": 2,
+  "data_dir": "/tmp/consul",
+  "node_name": "agent-three",
+  "bind_addr": "172.20.20.12",
+  "client_addr": "0.0.0.0",
+  "enable_script_checks": true,
+  "ui": true,
+  "primary_datacenter": "yeling",#打开ACL的数据中心
+  "acl": {
+    "enabled": true,#打开ACL
+    "default_policy": "deny",#默认策略是全部关闭
+    "down_policy": "extend-cache",
+    "tokens": {
+      "master": "2664c70b-37d3-40db-9156-7ab896708c81",#随机生成的UUID,所有的server都保持一致
+      "agent": "482f26dd-8274-f56c-4b39-629a9b76bc86",#刚刚生成的agent token
+    }
+  }
+}
+```
+9. 重启两台服务,这次可以不用要求顺序,启动完成之后发现集群信息同步成功,并推举出新的leader,说明基于ACL控制的集群初始化成功.
 
