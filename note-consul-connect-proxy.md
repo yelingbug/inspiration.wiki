@@ -41,10 +41,10 @@ _基于Connect代理的配置有两种方式,一种是内建在Service的配置�
   "proxy": {
     "destination_service_name": "redis",
     "destination_service_id": "redis1",
-    "local_service_address": "127.0.0.1",
-    "local_service_port": 9090,
+    "local_service_address": "127.0.0.1",#同上面内建的bind-address
+    "local_service_port": 9090,#同上面内建的bind-port
     "config": {},
-    "upstreams": [
+    "upstreams": [#和内建的upstreams是一致的
       "destination_type": "service",
       "destination_name": "redis",
       "datacenter": "dc1",
