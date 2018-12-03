@@ -1,6 +1,6 @@
 _基于Connect代理的配置有两种方式,一种是内建在Service的配置当中,另外一种是独立于Service之外单独配置,针对配置中容易混淆的选项重点注释._
 
-> 内建在Service配置当中
+> **内建在Service配置当中**
 ```json
 "service": {
     ...
@@ -29,5 +29,30 @@ _基于Connect代理的配置有两种方式,一种是内建在Service的配置�
       }
     }
   }
+}
+```
+
+> 独立于Service之外单独配置
+
+```json
+{
+  "name": "redis-proxy",
+  "kind": "connect-proxy",
+  "proxy": {
+    "destination_service_name": "redis",
+    "destination_service_id": "redis1",
+    "local_service_address": "127.0.0.1",
+    "local_service_port": 9090,
+    "config": {},
+    "upstreams": [
+      "destination_type": "service",
+      "destination_name": "redis",
+      "datacenter": "dc1",
+      "local_bind_address": "127.0.0.1",
+      "local_bind_port": 1234,
+      "config": {}
+    ]
+  },
+  "port": 8181
 }
 ```
