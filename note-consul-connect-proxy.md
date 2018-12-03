@@ -1,4 +1,4 @@
-_基于Connect代理的配置有两种方式,一种是内建在Service的配置当中,另外一种是独立于Service之外单独配置._
+_基于Connect代理的配置有两种方式,一种是内建在Service的配置当中,另外一种是独立于Service之外单独配置,针对配置中容易混淆的选项重点注释._
 
 > 内建在Service配置当中
 ```json
@@ -7,27 +7,25 @@ _基于Connect代理的配置有两种方式,一种是内建在Service的配置�
     "connect": {
       "proxy": {
         "config": {
-          "bind_address": "0.0.0.0",
-          "bind_port": 20000,
-          "tcp_check_address": "192.168.0.1",
-          "disable_tcp_check": false,
-          "local_service_address": "127.0.0.1:1234",
+          "bind_address": "0.0.0.0",#启用inbound流量到当前service的代理绑定的本地地址,缺省和agent的地址是一样的.
+          "bind_port": 20000,#启用代理绑定的端口
+          "local_service_address": "127.0.0.1:1234",#代理代表的本地服务地址和端口,缺省是127.0.0.1,端口如果不提供,默认使用service级的port选项.
           "local_connect_timeout_ms": 1000,
           "handshake_timeout_ms": 10000,
-          "upstreams": [...]
-        },
-        "upstreams": [
+          "upstreams": [
           {
-            "destination_type": "service",
-            "destination_name": "redis",
-            "datacenter": "dc1",
-            "local_bind_address": "127.0.0.1",
-            "local_bind_port": 1234,
+            "destination_type": "service",#类型可以是service或者prepared query
+            "destination_name": "redis",#指向的上游服务
+            "datacenter": "dc1",#默认本地数据中心,可以配置
+            "local_bind_address": "127.0.0.1",#启用当前service的outbound流量到上游服务的代理绑定的本地地址,缺省127.0.0.1
+            "local_bind_port": 1234,#启用当前service的outbound流量到上游服务的代理绑定的本地端口
             "config": {
               "connect_timeout_ms": 1000
             }
           }
         ]
+        },
+        "upstreams": [...]#已经被Deprecated,用上面的upstreams代替
       }
     }
   }
